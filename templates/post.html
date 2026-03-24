@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ post.title }}</h2>
+<p>{{ post.content }}</p>
+<hr>
+<h4>Comments</h4>
+{% for c in post.comments %}
+<p><b>{{ c.user.username }}:</b> {{ c.content }}</p>
+{% endfor %}
+<form method="POST">
+{{ form.hidden_tag() }}
+{{ form.content(class="form-control") }}
+<br>
+{{ form.submit(class="btn btn-success") }}
+</form>
+{% endblock %}
